@@ -18,7 +18,18 @@ public class FFMpeg
 
     private FFMpeg()
     {
-        GlobalFFOptions.Configure(new FFOptions { BinaryFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ffmpeg") });
+        // 优先使用随程序分发的 ffmpeg（<appbase>/ffmpeg/）；
+        // 若该目录不存在或为空（例如开发环境下未填充 Binary/<RID>/ffmpeg/，
+        // 而 ffmpeg 仅存在于系统 PATH 中），则回退到默认 FFOptions，
+        // 由 FFMpegCore 从 PATH 查找 ffmpeg/ffprobe。
+        // 否则 VerifyFFMpegExists 会在类型初始化阶段抛出异常并被永久缓存，
+        // 导致后续所有混流调用静默失败。
+        var bundledFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ffmpeg");
+        var useBundled = Directory.Exists(bundledFolder) && Directory.EnumerateFiles(bundledFolder).Any();
+        var options = useBundled
+            ? new FFOptions { BinaryFolder = bundledFolder }
+            : new FFOptions();
+        GlobalFFOptions.Configure(options);
         FFMpegHelper.VerifyFFMpegExists(GlobalFFOptions.Current);
     }
 

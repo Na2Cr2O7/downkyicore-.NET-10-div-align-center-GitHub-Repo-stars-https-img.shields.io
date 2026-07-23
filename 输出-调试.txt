@@ -1,0 +1,135 @@
+﻿“DownKyi.exe”(CoreCLR: DefaultDomain): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Private.CoreLib.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\DownKyi.dll”。已加载符号。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Runtime.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“c:\program files\microsoft visual studio\18\community\common7\ide\extensions\microsoft\managedprojectsystem\HotReload\net10.0\Microsoft.Extensions.DotNetDeltaApplier.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Linq.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Runtime.Loader.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Console.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Private.Uri.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.IO.Pipes.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Collections.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Runtime.InteropServices.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Collections.Concurrent.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Threading.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Threading.Overlapped.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Security.AccessControl.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Security.Principal.Windows.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Security.Claims.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Avalonia.Controls.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Avalonia.Base.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.ObjectModel.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\PrivateAssemblies\Runtime\Microsoft.VisualStudio.Debugger.Runtime.NetCoreApp.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Prism.DryIoc.Avalonia.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Prism.Avalonia.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Prism.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Avalonia.Desktop.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Avalonia.Win32.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\MicroCom.Runtime.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Numerics.Vectors.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Avalonia.Skia.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.ComponentModel.Primitives.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Memory.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\SkiaSharp.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Avalonia.OpenGL.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\Microsoft.Win32.Primitives.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.ComponentModel.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Threading.Thread.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Avalonia.Vulkan.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Avalonia.MicroCom.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\netstandard.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Avalonia.Metal.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Avalonia.Markup.Xaml.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Collections.Immutable.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.ComponentModel.TypeConverter.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\DownKyi.Core.dll”。已加载符号。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Avalonia.Themes.Simple.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Avalonia.Controls.DataGrid.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Avalonia.Dialogs.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Avalonia.Markup.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Diagnostics.DiagnosticSource.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\DryIoc.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Linq.Expressions.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Diagnostics.StackTrace.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Microsoft.Data.Sqlite.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Data.Common.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Text.RegularExpressions.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\SQLitePCLRaw.core.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\SQLitePCLRaw.batteries_v2.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\SQLitePCLRaw.provider.e_sqlcipher.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Newtonsoft.Json.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Runtime.Serialization.Formatters.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Diagnostics.TraceSource.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Runtime.Numerics.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Runtime.Serialization.Primitives.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Xml.ReaderWriter.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Private.Xml.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Reflection.Emit.ILGeneration.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Reflection.Emit.Lightweight.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Reflection.Primitives.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“Anonymously Hosted DynamicMethods Assembly”。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Net.Http.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Net.Primitives.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Diagnostics.Tracing.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Net.Security.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Security.Cryptography.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Diagnostics.Process.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+引发的异常:“System.IO.IOException”(位于 System.Private.CoreLib.dll 中)
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Text.Encoding.Extensions.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Avalonia.Win32.Automation.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Reflection.Metadata.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.IO.MemoryMappedFiles.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\HarfBuzzSharp.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Threading.ThreadPool.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Avalonia.Diagnostics.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Xaml.Behaviors.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+[Binding]An error occurred binding 'DataContext' to '$visualParent[Window]' at '$visualParent[Window]': 'Ancestor not found.' (DialogWindow #20055845)
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.ComponentModel.Annotations.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+[Binding]An error occurred binding 'Title' to 'Title' at 'Title': 'Unable to cast object of type 'DownKyi.ViewModels.Dialogs.ViewUpgradingDialogViewModel' to type 'Avalonia.AvaloniaObject'.' (DialogWindow #20055845)
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\System.Formats.Nrbf.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\Microsoft.Win32.Registry.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Net.Sockets.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Text.Json.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Web.HttpUtility.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Net.WebProxy.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Net.NameResolution.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Runtime.Intrinsics.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Collections.NonGeneric.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+[Binding]An error occurred binding 'DataContext' to '$visualParent[Window]' at '$visualParent[Window]': 'Ancestor not found.' (DialogWindow #20055845)
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.IO.Compression.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.IO.Compression.Brotli.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.Text.Encodings.Web.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+引发的异常:“System.Net.Http.HttpRequestException”(位于 System.Private.CoreLib.dll 中)
+[Binding]An error occurred binding 'Source' to 'VideoInfoView.CoverUrl' at 'VideoInfoView': 'Value is null.' (Image #43311504)
+[Binding]An error occurred binding 'Text' to 'VideoInfoView.Title' at 'VideoInfoView': 'Value is null.' (SelectableTextBlock #4778111)
+[Binding]An error occurred binding 'Text' to 'VideoInfoView.VideoZone' at 'VideoInfoView': 'Value is null.' (TextBlock #2194412)
+[Binding]An error occurred binding 'Text' to 'VideoInfoView.CreateTime' at 'VideoInfoView': 'Value is null.' (TextBlock #35311366)
+[Binding]An error occurred binding 'Text' to 'VideoInfoView.PlayNumber' at 'VideoInfoView': 'Value is null.' (TextBlock #62040875)
+[Binding]An error occurred binding 'Text' to 'VideoInfoView.DanmakuNumber' at 'VideoInfoView': 'Value is null.' (TextBlock #15925096)
+[Binding]An error occurred binding 'Text' to 'VideoInfoView.LikeNumber' at 'VideoInfoView': 'Value is null.' (TextBlock #6986748)
+[Binding]An error occurred binding 'Text' to 'VideoInfoView.CoinNumber' at 'VideoInfoView': 'Value is null.' (TextBlock #39909845)
+[Binding]An error occurred binding 'Text' to 'VideoInfoView.FavoriteNumber' at 'VideoInfoView': 'Value is null.' (TextBlock #33877521)
+[Binding]An error occurred binding 'Text' to 'VideoInfoView.ShareNumber' at 'VideoInfoView': 'Value is null.' (TextBlock #21047677)
+[Binding]An error occurred binding 'Text' to 'VideoInfoView.ReplyNumber' at 'VideoInfoView': 'Value is null.' (TextBlock #287769)
+[Binding]An error occurred binding 'Source' to 'VideoInfoView.UpHeader' at 'VideoInfoView': 'Value is null.' (Image #48632977)
+[Binding]An error occurred binding 'Text' to 'VideoInfoView.UpName' at 'VideoInfoView': 'Value is null.' (TextBlock #31691715)
+[Binding]An error occurred binding 'Text' to 'VideoInfoView.Description' at 'VideoInfoView': 'Value is null.' (SelectableTextBlock #54299711)
+[Binding]An error occurred binding 'ItemsSource' to 'VideoQuality.VideoCodecList' at 'VideoQuality': 'Value is null.' (ComboBox #43003102)
+[Binding]An error occurred binding 'SelectedValue' to 'VideoQuality.SelectedVideoCodec' at 'VideoQuality': 'Value is null.' (ComboBox #43003102)
+[Binding]An error occurred binding 'ItemsSource' to 'VideoQuality.VideoCodecList' at 'VideoQuality': 'Value is null.' (ComboBox #40877283)
+[Binding]An error occurred binding 'SelectedValue' to 'VideoQuality.SelectedVideoCodec' at 'VideoQuality': 'Value is null.' (ComboBox #40877283)
+[Binding]An error occurred binding 'DataContext' to '$visualParent[Window]' at '$visualParent[Window]': 'Ancestor not found.' (DialogWindow #57118353)
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.IO.FileSystem.DriveInfo.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+[Binding]An error occurred binding 'Title' to 'Title' at 'Title': 'Unable to cast object of type 'DownKyi.ViewModels.Dialogs.ViewDownloadSetterViewModel' to type 'Avalonia.AvaloniaObject'.' (DialogWindow #57118353)
+[Binding]An error occurred binding 'DataContext' to '$visualParent[Window]' at '$visualParent[Window]': 'Ancestor not found.' (DialogWindow #57118353)
+[Control] PlatformImpl is null, couldn't handle input. (DialogWindow #57118353)
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.9\System.IO.Pipelines.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+引发的异常:“System.InvalidOperationException”(位于 Microsoft.Data.Sqlite.dll 中)
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\FFMpegCore.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+“DownKyi.exe”(CoreCLR: clrhost): 已加载“C:\Users\Develop\downkyicore_\DownKyi\bin\Debug\net10.0\Instances.dll”。已跳过加载符号。模块进行了优化，并且调试器选项“仅我的代码”已启用。
+引发的异常:“Instances.Exceptions.InstanceFileNotFoundException”(位于 Instances.dll 中)
+引发的异常:“System.TypeInitializationException”(位于 DownKyi.Core.dll 中)
+引发的异常:“System.TypeInitializationException”(位于 System.Private.CoreLib.dll 中)
+[Binding]An error occurred binding '(unknown)' to 'AudioCodec.Name' at 'AudioCodec': 'Value is null.' (TextBlock #6300529)
+线程 '.NET TP Worker' (15276) 已退出，返回值为 0 (0x0)。
+线程 '.NET TP Worker' (11588) 已退出，返回值为 0 (0x0)。
+线程 '.NET TP Worker' (10868) 已退出，返回值为 0 (0x0)。

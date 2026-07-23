@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -822,6 +822,16 @@ public abstract class DownloadService
         {
             Console.PrintLine(Tag, e.ToString());
             LogManager.Debug(Tag, e.Message);
+        }
+        catch (Exception e)
+        {
+            // 此前仅捕获 OperationCanceledException，混流等步骤抛出的其它异常
+            // （如 FFMpeg 类型初始化失败）会沿 Task.Run 向上传播，而 DoWork 中
+            // 用 ContinueWith 包裹任务时不会传播前驱异常，导致异常被静默吞掉、
+            // 下载项卡在"下载中"且无任何日志。这里记录日志并标记为失败，便于诊断。
+            Console.PrintLine($"{Tag}.SingleDownload()发生异常: {0}", e);
+            LogManager.Error($"{Tag}.SingleDownload()", e);
+            DownloadFailed(downloading);
         }
     }
 
