@@ -261,7 +261,7 @@ jobs:
         working-directory: ./script/macos
 
       - name: Sign app
-        if: ${{ secrets.MACOS_CERTIFICATE != '' }}
+        if: steps.signing.outputs.sign == 'true'
         env:
           MACOS_SIGNING_IDENTITY: ${{ secrets.MACOS_SIGNING_IDENTITY }}
         run: |
@@ -270,7 +270,7 @@ jobs:
         working-directory: ./script/macos
 
       - name: Notarize app
-        if: ${{ secrets.APPLE_ID != '' && secrets.APPLE_SPECIFIC_PASSWORD != '' }}
+        if: steps.signing.outputs.notarize == 'true'
         run: |
           ditto -c -k --sequesterRsrc --keepParent 哔哩下载姬.app 哔哩下载姬.zip
           xcrun notarytool submit 哔哩下载姬.zip --apple-id "${{ secrets.APPLE_ID }}" --team-id "${{ secrets.TEAM_ID }}" --password "${{ secrets.APPLE_SPECIFIC_PASSWORD }}" --wait
@@ -290,7 +290,7 @@ jobs:
         working-directory: ./script/macos
 
       - name: Notarize DMG
-        if: ${{ secrets.APPLE_ID != '' && secrets.APPLE_SPECIFIC_PASSWORD != '' }}
+        if: steps.signing.outputs.notarize == 'true'
         run: |
           xcrun notarytool submit "DownKyi-${{ needs.prepare.outputs.version }}-osx-${{ matrix.cpu }}.dmg" --apple-id "${{ secrets.APPLE_ID }}" --team-id "${{ secrets.TEAM_ID }}" --password "${{ secrets.APP_SPECIFIC_PASSWORD }}" --wait
           xcrun stapler staple "DownKyi-${{ needs.prepare.outputs.version }}-osx-${{ matrix.cpu }}.dmg"
