@@ -13,8 +13,8 @@
 
 本仓库不手工上传大文件（网页端上传上限 25 MB），所有安装包均由 GitHub Actions 从源码构建并自动发布：
 
-- [最新 Release](../../releases/latest)（Windows / Linux / macOS 安装包）
-- [全部 Release](../../releases)
+- [最新 Release](https://github.com/Na2Cr2O7/downkyicore-.NET-10-div-align-center-GitHub-Repo-stars-https-img.shields.io/releases/latest)（Windows / Linux / macOS 安装包）
+- [全部 Release](https://github.com/Na2Cr2O7/downkyicore-.NET-10-div-align-center-GitHub-Repo-stars-https-img.shields.io/releases)
 
 [更新日志](CHANGELOG.md)
 

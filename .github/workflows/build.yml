@@ -327,7 +327,7 @@ jobs:
         uses: orhun/git-cliff-action@v4
         with:
           config: cliff.toml
-          args: -vv --latest --strip header
+          args: -vv --latest --tag ${{ needs.prepare.outputs.tag }} --strip header
         env:
           OUTPUT: release-body.md
 
@@ -336,6 +336,11 @@ jobs:
         run: |
           set -euo pipefail
           version="${{ needs.prepare.outputs.version }}"
+          tag="${{ needs.prepare.outputs.tag }}"
+          # 仓库还没有任何历史标签时，git-cliff 会把全部提交都列进正文，改用简洁说明
+          if [ -z "$(git tag --list 'v*' | grep -vx "${tag}" || true)" ]; then
+            printf '## 哔哩下载姬 %s\n\n首个由 GitHub Actions 自动构建的版本（.NET 10）。\n' "${version}" > release-body.md
+          fi
           if [ ! -s release-body.md ]; then
             printf '## 哔哩下载姬 %s\n\n由 GitHub Actions 从源码自动构建。\n' "${version}" > release-body.md
           fi
