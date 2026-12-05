@@ -1,107 +1,134 @@
-name: Build
+name: Build & Release
 
-permissions:
-  contents: write
+# 仓库不手工上传大文件（网页端上传上限 25 MB），所有安装包均由本工作流构建并自动上传到 Release。
+# 触发方式：
+#   1. 推送 v* 标签（例如 v1.0.25）
+#   2. 在 Actions 页面手动运行本工作流（可指定版本号），适合没有本地打标签的场景
 
 on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '版本号（例如 1.0.25）；留空则读取 version.txt'
+        required: false
+        default: ''
+      draft:
+        description: '只创建草稿 Release，确认后再手动发布'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  DOTNET_VERSION: '10.0.x'
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 1
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  # PupNet 等 .NET 全局工具的目标框架较低，允许在新版运行时上滚动运行
+  DOTNET_ROLL_FORWARD: LatestMajor
 
 jobs:
-  changelog:
-    name: Generate changelog
+  prepare:
+    name: Resolve version
     runs-on: ubuntu-latest
     outputs:
-      release_body: ${{ steps.git-cliff.outputs.content }}
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Generate a changelog
-        uses: orhun/git-cliff-action@v4
-        id: git-cliff
-        with:
-          config: cliff.toml
-          args: -vv --latest --strip header
-        env:
-          OUTPUT: CHANGELOG.md
-      - name: Print the changelog
-        run: cat "${{ steps.git-cliff.outputs.changelog }}"
+
+      - name: Resolve version and tag
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            tag="${GITHUB_REF_NAME}"
+            version="${tag#v}"
+          else
+            version="${{ inputs.version }}"
+            if [ -z "${version}" ]; then
+              version="$(tr -d '\r\n ' < version.txt)"
+            fi
+            tag="v${version}"
+          fi
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "::notice::Build version=${version}, tag=${tag}"
+
   build-windows:
+    name: Windows ${{ matrix.cpu }}${{ matrix.trimmed && ' (trimmed)' || '' }}
+    needs: prepare
     runs-on: windows-latest
-    needs: changelog
     strategy:
+      fail-fast: false
       matrix:
         cpu: [ x64, x86 ]
-        kind: [ zip ]
-        trimmed: [ true, false ]
+        trimmed: [ false, true ]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Install .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '6.0.x'
-      - name: Read Version Text
-        id: version
-        uses: juliangruber/read-file-action@v1
-        with:
-          path: version.txt
-      - name: Install Pupnet
-        run: |
-          dotnet tool install -g KuiperZone.PupNet --version 1.8.0
-      - name: Get Deps
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Get ffmpeg and aria2
         run: |
           .\ffmpeg.ps1 ${{ matrix.cpu }}
           .\aria2.ps1 ${{ matrix.cpu }}
         working-directory: ./script
-      - name: Package
-        if: ${{ matrix.trimmed == false }}
+
+      - name: Publish self-contained
+        shell: pwsh
         run: |
-          pupnet DownKyi.pupnet.conf --app-version ${{ steps.version.outputs.content }} --kind ${{ matrix.kind }} -r win-${{ matrix.cpu }} -y
-        working-directory: ./script/pupnet
-      - name: Package trimmed
-        if: ${{ matrix.trimmed == true }}
+          $arguments = @(
+            'publish', 'DownKyi/DownKyi.csproj',
+            '-c', 'Release',
+            '-r', 'win-${{ matrix.cpu }}',
+            '--self-contained', 'true',
+            '-p:Version=${{ needs.prepare.outputs.version }}',
+            '-p:DebugType=None',
+            '-p:DebugSymbols=false'
+          )
+          if ('${{ matrix.trimmed }}' -eq 'true') { $arguments += '-p:PublishProfile=trimmed' }
+          dotnet @arguments
+
+      - name: Pack zip
+        shell: pwsh
         run: |
-          pupnet DownKyi.pupnet.trimmed.conf --app-version ${{ steps.version.outputs.content }} --kind ${{ matrix.kind }} -r win-${{ matrix.cpu }} -y
-          mv output/DownKyi-${{ steps.version.outputs.content }}-1.win-${{ matrix.cpu }}.${{ matrix.kind }} output/DownKyi-${{ steps.version.outputs.content }}-1.win-${{ matrix.cpu }}-trimmed.${{ matrix.kind }}
-        working-directory: ./script/pupnet
-      - name: Upload build artifacts ${{ matrix.kind }}
+          $version = '${{ needs.prepare.outputs.version }}'
+          $suffix = if ('${{ matrix.trimmed }}' -eq 'true') { '-trimmed' } else { '' }
+          $name = "DownKyi-$version-win-${{ matrix.cpu }}$suffix.zip"
+          Compress-Archive -Path "DownKyi/bin/Release/net10.0/win-${{ matrix.cpu }}/publish/*" -DestinationPath $name -CompressionLevel Optimal
+          Get-Item $name | Select-Object Name, @{ Name = 'SizeMB'; Expression = { [math]::Round($_.Length / 1MB, 1) } }
+
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
-        if: ${{ matrix.trimmed == false }}
         with:
-          name: DownKyi-${{ steps.version.outputs.content }}-1.win-${{ matrix.cpu }}.${{ matrix.kind }}
-          path: script/pupnet/output/DownKyi-${{ steps.version.outputs.content }}-1.win-${{ matrix.cpu }}.${{ matrix.kind }}
-      - name: Upload build artifacts ${{ matrix.kind }} trimmed
-        uses: actions/upload-artifact@v4
-        if: ${{ matrix.trimmed == true }}
-        with:
-          name: DownKyi-${{ steps.version.outputs.content }}-1.win-${{ matrix.cpu }}-trimmed.${{ matrix.kind }}
-          path: script/pupnet/output/DownKyi-${{ steps.version.outputs.content }}-1.win-${{ matrix.cpu }}-trimmed.${{ matrix.kind }}
-      - name: Release
-        uses: ncipollo/release-action@v1
-        if: ${{ startsWith(github.ref, 'refs/tags/') && matrix.trimmed == false }}
-        with:
-          allowUpdates: true
-          artifacts: script/pupnet/output/DownKyi-${{ steps.version.outputs.content }}-1.win-${{ matrix.cpu }}.${{ matrix.kind }}
-          body: ${{ needs.changelog.outputs.release_body }}
-      - name: Release trimmed
-        uses: ncipollo/release-action@v1
-        if: ${{ startsWith(github.ref, 'refs/tags/') && matrix.trimmed == true }}
-        with:
-          allowUpdates: true
-          artifacts: script/pupnet/output/DownKyi-${{ steps.version.outputs.content }}-1.win-${{ matrix.cpu }}-trimmed.${{ matrix.kind }}
-          body: ${{ needs.changelog.outputs.release_body }}
+          name: DownKyi-${{ needs.prepare.outputs.version }}-win-${{ matrix.cpu }}${{ matrix.trimmed && '-trimmed' || '' }}
+          path: DownKyi-${{ needs.prepare.outputs.version }}-win-${{ matrix.cpu }}${{ matrix.trimmed && '-trimmed' || '' }}.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
   build-linux:
+    name: Linux ${{ matrix.kind }} ${{ matrix.cpu }}
+    needs: prepare
     runs-on: ubuntu-22.04
-    needs: changelog
     strategy:
+      fail-fast: false
       matrix:
-        cpu: [ x64, arm64 ]
-        kind: [ AppImage, deb, rpm ]
-        type: [ self-contained ]
         include:
           - kind: AppImage
             cpu: x64
@@ -123,133 +150,216 @@ jobs:
             cpu: arm64
             package-tail: _arm64
             package-head: downkyi_
-        exclude:
-          - kind: rpm
-            cpu: arm64
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Install .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '6.0.x'
-      - name: Read Version Text
-        id: version
-        uses: juliangruber/read-file-action@v1
-        with:
-          path: version.txt
-      - name: Install Pupnet
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Install PupNet
         run: |
           dotnet tool install -g KuiperZone.PupNet --version 1.8.0
           sudo apt-get update
-          sudo apt-get install libfuse2
-      - name: Get Deps
+          sudo apt-get install -y libfuse2
+
+      - name: Get ffmpeg and aria2
         run: |
-          chmod +x ffmpeg.sh
-          chmod +x aria2.sh
+          chmod +x ffmpeg.sh aria2.sh
           ./ffmpeg.sh linux ${{ matrix.cpu }}
           ./aria2.sh linux-${{ matrix.cpu }}
         working-directory: ./script
-      - name: Package
+
+      - name: Package ${{ matrix.kind }}
         run: |
-          pupnet DownKyi.pupnet.conf --app-version ${{ steps.version.outputs.content }} --kind ${{ matrix.kind }} -r linux-${{ matrix.cpu }} -y
+          pupnet DownKyi.pupnet.conf --app-version ${{ needs.prepare.outputs.version }} --kind ${{ matrix.kind }} -r linux-${{ matrix.cpu }} -y
         working-directory: ./script/pupnet
-      - name: Upload build artifacts ${{ matrix.kind }}
+
+      - name: Rename package
+        run: |
+          mv "${{ matrix.package-head }}${{ needs.prepare.outputs.version }}-1${{ matrix.package-tail }}.${{ matrix.kind }}" \
+             "${{ matrix.package-head }}${{ needs.prepare.outputs.version }}_linux_${{ matrix.kind }}${{ matrix.package-tail }}.${{ matrix.kind }}"
+        working-directory: ./script/pupnet/output/
+
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.package-head }}${{ steps.version.outputs.content }}_linux_${{ matrix.type }}${{ matrix.package-tail }}.${{ matrix.kind }}
-          path: script/pupnet/output/${{ matrix.package-head }}${{ steps.version.outputs.content }}-1${{ matrix.package-tail }}.${{ matrix.kind }}
-      - name: Change Name
-        if: ${{ startsWith(github.ref, 'refs/tags/') }}
-        run: mv "${{ matrix.package-head }}${{ steps.version.outputs.content }}-1${{ matrix.package-tail }}.${{ matrix.kind }}" "${{ matrix.package-head }}${{ steps.version.outputs.content }}_linux_${{ matrix.type }}${{ matrix.package-tail }}.${{ matrix.kind }}"
-        working-directory: ./script/pupnet/output/
-      - name: Release
-        uses: ncipollo/release-action@v1
-        if: ${{ startsWith(github.ref, 'refs/tags/') }}
-        with:
-          allowUpdates: true
-          artifacts: script/pupnet/output/${{ matrix.package-head }}${{ steps.version.outputs.content }}_linux_${{ matrix.type }}${{ matrix.package-tail }}.${{ matrix.kind }}
-          body: ${{ needs.changelog.outputs.release_body }}
+          name: ${{ matrix.package-head }}${{ needs.prepare.outputs.version }}_linux_${{ matrix.kind }}${{ matrix.package-tail }}
+          path: script/pupnet/output/${{ matrix.package-head }}${{ needs.prepare.outputs.version }}_linux_${{ matrix.kind }}${{ matrix.package-tail }}.${{ matrix.kind }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
   build-macos:
+    name: macOS ${{ matrix.cpu }}
+    needs: prepare
     runs-on: macos-latest
-    needs: changelog
     strategy:
+      fail-fast: false
       matrix:
         cpu: [ x64, arm64 ]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      # 未配置签名证书时跳过签名与公证，产出未签名的 dmg（用户需右键打开）
+      - name: Detect signing secrets
+        id: signing
+        env:
+          MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_SPECIFIC_PASSWORD: ${{ secrets.APP_SPECIFIC_PASSWORD }}
+        run: |
+          if [ -n "${MACOS_CERTIFICATE}" ]; then
+            echo "sign=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "sign=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::未配置 MACOS_CERTIFICATE，将跳过签名与公证，产出未签名 dmg"
+          fi
+          if [ -n "${APPLE_ID}" ] && [ -n "${APPLE_SPECIFIC_PASSWORD}" ]; then
+            echo "notarize=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "notarize=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Import certificate
+        if: steps.signing.outputs.sign == 'true'
         uses: apple-actions/import-codesign-certs@v2
         with:
           p12-file-base64: ${{ secrets.MACOS_CERTIFICATE }}
           p12-password: ${{ secrets.MACOS_CERTIFICATE_PWD }}
-      - name: Install Tool Via HomeBrew
+
+      - name: Install tool via Homebrew
         run: |
           export HOMEBREW_NO_AUTO_UPDATE=true
           export HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=true
-          brew install create-dmg tree
+          brew install create-dmg
+
       - name: Install .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '6.0.x'
-      - name: Read Version Text
-        id: version
-        uses: juliangruber/read-file-action@v1
-        with:
-          path: version.txt
-      - name: Get Deps
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Get ffmpeg and aria2
         run: |
-          chmod +x aria2.sh
-          chmod +x ffmpeg.sh
+          chmod +x aria2.sh ffmpeg.sh
           ./aria2.sh osx-${{ matrix.cpu }}
           ./ffmpeg.sh mac ${{ matrix.cpu }}
         working-directory: ./script
-      - name: Build ${{ matrix.cpu }}
+
+      - name: Publish
         run: |
-          dotnet restore
-          dotnet publish DownKyi/DownKyi.csproj --self-contained -r osx-${{ matrix.cpu }} -c Release -p:DebugType=None -p:DebugSymbols=false
+          dotnet publish DownKyi/DownKyi.csproj --self-contained -r osx-${{ matrix.cpu }} -c Release \
+            -p:Version=${{ needs.prepare.outputs.version }} -p:DebugType=None -p:DebugSymbols=false
+
       - name: Package app
         run: |
           chmod +x package.sh
           ./package.sh ${{ matrix.cpu }}
         working-directory: ./script/macos
+
       - name: Sign app
+        if: ${{ secrets.MACOS_CERTIFICATE != '' }}
+        env:
+          MACOS_SIGNING_IDENTITY: ${{ secrets.MACOS_SIGNING_IDENTITY }}
         run: |
           chmod +x sign.sh
           ./sign.sh
         working-directory: ./script/macos
+
       - name: Notarize app
+        if: ${{ secrets.APPLE_ID != '' && secrets.APPLE_SPECIFIC_PASSWORD != '' }}
         run: |
           ditto -c -k --sequesterRsrc --keepParent 哔哩下载姬.app 哔哩下载姬.zip
-          xcrun notarytool submit 哔哩下载姬.zip --apple-id "${{ secrets.APPLE_ID }}" --team-id "${{ secrets.TEAM_ID }}" --password "${{ secrets.APP_SPECIFIC_PASSWORD }}" --wait
+          xcrun notarytool submit 哔哩下载姬.zip --apple-id "${{ secrets.APPLE_ID }}" --team-id "${{ secrets.TEAM_ID }}" --password "${{ secrets.APPLE_SPECIFIC_PASSWORD }}" --wait
           xcrun stapler staple 哔哩下载姬.app
           rm -rf ./哔哩下载姬.zip
         working-directory: ./script/macos
+
       - name: Create DMG
         run: |
           create-dmg \
-          --hdiutil-quiet \
-          --icon 哔哩下载姬.app 165 175 \
-          --icon-size 120 \
-          --app-drop-link 495 175 \
-          --window-size 660 400 \
-          DownKyi-${{ steps.version.outputs.content }}-osx-${{ matrix.cpu }}.dmg 哔哩下载姬.app
+            --hdiutil-quiet \
+            --icon "哔哩下载姬.app" 165 175 \
+            --icon-size 120 \
+            --app-drop-link 495 175 \
+            --window-size 660 400 \
+            "DownKyi-${{ needs.prepare.outputs.version }}-osx-${{ matrix.cpu }}.dmg" "哔哩下载姬.app"
         working-directory: ./script/macos
+
       - name: Notarize DMG
+        if: ${{ secrets.APPLE_ID != '' && secrets.APPLE_SPECIFIC_PASSWORD != '' }}
         run: |
-          xcrun notarytool submit DownKyi-${{ steps.version.outputs.content }}-osx-${{ matrix.cpu }}.dmg --apple-id "${{ secrets.APPLE_ID }}" --team-id "${{ secrets.TEAM_ID }}" --password "${{ secrets.APP_SPECIFIC_PASSWORD }}" --wait
-          xcrun stapler staple DownKyi-${{ steps.version.outputs.content }}-osx-${{ matrix.cpu }}.dmg
+          xcrun notarytool submit "DownKyi-${{ needs.prepare.outputs.version }}-osx-${{ matrix.cpu }}.dmg" --apple-id "${{ secrets.APPLE_ID }}" --team-id "${{ secrets.TEAM_ID }}" --password "${{ secrets.APP_SPECIFIC_PASSWORD }}" --wait
+          xcrun stapler staple "DownKyi-${{ needs.prepare.outputs.version }}-osx-${{ matrix.cpu }}.dmg"
         working-directory: ./script/macos
-      - name: Upload build artifacts
+
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: DownKyi-${{ steps.version.outputs.content }}-osx-${{ matrix.cpu }}.dmg
-          path: script/macos/DownKyi-${{ steps.version.outputs.content }}-osx-${{ matrix.cpu }}.dmg
-      - name: Release
-        uses: ncipollo/release-action@v1
-        if: ${{ startsWith(github.ref, 'refs/tags/') }}
+          name: DownKyi-${{ needs.prepare.outputs.version }}-osx-${{ matrix.cpu }}
+          path: script/macos/DownKyi-${{ needs.prepare.outputs.version }}-osx-${{ matrix.cpu }}.dmg
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  release:
+    name: Publish release
+    needs: [ prepare, build-windows, build-linux, build-macos ]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
-          allowUpdates: true
-          artifacts: script/macos/DownKyi-${{ steps.version.outputs.content }}-osx-${{ matrix.cpu }}.dmg
-          body: ${{ needs.changelog.outputs.release_body }}
+          fetch-depth: 0
+
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Generate changelog
+        id: git-cliff
+        continue-on-error: true
+        uses: orhun/git-cliff-action@v4
+        with:
+          config: cliff.toml
+          args: -vv --latest --strip header
+        env:
+          OUTPUT: release-body.md
+
+      - name: Assemble release body
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${{ needs.prepare.outputs.version }}"
+          if [ ! -s release-body.md ]; then
+            printf '## 哔哩下载姬 %s\n\n由 GitHub Actions 从源码自动构建。\n' "${version}" > release-body.md
+          fi
+          {
+            echo
+            echo '### 下载'
+            echo
+            for file in artifacts/*; do
+              [ -f "${file}" ] || continue
+              echo "- \`$(basename "${file}")\` — $(du -h "${file}" | cut -f1)"
+            done
+            echo
+            echo '> 安装包内含 .NET 10、ffmpeg、aria2 运行时。'
+            echo '> macOS 未签名版本首次打开需右键 → 打开，或执行 `xattr -dr com.apple.quarantine 哔哩下载姬.app`。'
+          } >> release-body.md
+          cat release-body.md
+
+      - name: Create or update release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          name: 哔哩下载姬 ${{ needs.prepare.outputs.version }}
+          body_path: release-body.md
+          files: artifacts/*
+          fail_on_unmatched_files: true
+          draft: ${{ inputs.draft == true }}
+          prerelease: ${{ contains(needs.prepare.outputs.version, '-') }}

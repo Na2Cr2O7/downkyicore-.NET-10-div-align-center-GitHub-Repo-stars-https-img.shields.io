@@ -1,7 +1,7 @@
 #!/bin/bash
 APP_NAME="哔哩下载姬.app"
 ENTITLEMENTS="DownKyi.entitlements"
-SIGNING_IDENTITY="biao yao" # matches Keychain Access certificate name
+SIGNING_IDENTITY="${MACOS_SIGNING_IDENTITY:-biao yao}" # 可通过环境变量覆盖，需与 Keychain Access 中的证书名称一致
 
 find "$APP_NAME/Contents/MacOS/" -type f | while read -r file; do
   if file "$file" | grep -q "Mach-O"; then

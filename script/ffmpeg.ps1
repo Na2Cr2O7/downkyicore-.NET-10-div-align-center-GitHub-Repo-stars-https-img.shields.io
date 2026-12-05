@@ -16,7 +16,7 @@ if ($arch -eq "x64") {
     $url="https://github.com/yaobiao131/downkyi-ffmpeg-build/releases/download/continuous/ffmpeg-x86_64-w64-mingw32_static.zip";
 }
 
-Start-BitsTransfer -Source $url -Destination ".\downloads\ffmpeg-$arch.zip";
+Invoke-WebRequest -Uri $url -OutFile ".\downloads\ffmpeg-$arch.zip" -MaximumRetryCount 3 -RetryIntervalSec 5;
 
 $destDir="..\DownKyi.Core\Binary\win-$arch\ffmpeg\";
 

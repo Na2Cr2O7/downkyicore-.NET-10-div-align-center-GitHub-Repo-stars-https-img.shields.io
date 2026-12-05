@@ -16,7 +16,7 @@ if ($arch -eq "x64") {
     $url="https://github.com/yaobiao131/downkyi-aria2-static-build/releases/download/1.37.0/aria2-x86_64-w64-mingw32_static.zip";
 }
 
-Start-BitsTransfer -Source $url -Destination ".\downloads\aria2-$arch.zip";
+Invoke-WebRequest -Uri $url -OutFile ".\downloads\aria2-$arch.zip" -MaximumRetryCount 3 -RetryIntervalSec 5;
 
 $destDir="..\DownKyi.Core\Binary\win-$arch\aria2\";
 
